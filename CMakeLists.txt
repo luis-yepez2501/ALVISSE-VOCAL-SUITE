@@ -8,6 +8,7 @@ juce_add_plugin(ALVISSE_VOCAL_SUITE
  PLUGIN_MANUFACTURER_CODE Alvs PLUGIN_CODE Avs1
  FORMATS VST3 IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE
  IS_MIDI_EFFECT FALSE COPY_PLUGIN_AFTER_BUILD FALSE VST3_CATEGORIES Fx)
+ juce_generate_juce_header(ALVISSE_VOCAL_SUITE)
 target_sources(ALVISSE_VOCAL_SUITE PRIVATE Source/PluginProcessor.cpp Source/PluginProcessor.h Source/PluginEditor.cpp Source/PluginEditor.h)
 target_compile_features(ALVISSE_VOCAL_SUITE PRIVATE cxx_std_17)
 target_link_libraries(ALVISSE_VOCAL_SUITE PRIVATE juce::juce_audio_utils juce::juce_dsp juce::juce_gui_extra)
