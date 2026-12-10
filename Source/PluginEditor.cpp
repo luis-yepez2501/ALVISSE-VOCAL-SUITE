@@ -162,10 +162,6 @@ void AlvisseLookAndFeel::drawComboBox(juce::Graphics& g, int w, int h, bool,
 AlvisseAudioProcessorEditor::AlvisseAudioProcessorEditor(AlvisseAudioProcessor& p)
     : AudioProcessorEditor(&p), processor(p)
 {
-    setSize(editorW, editorH);
-    setResizable(true, true);
-    setResizeLimits(1120, 630, 1920, 1080);
-
     const juce::StringArray navNames { "HOME", "TUNE", "GATE", "EQ", "COMP", "DRIVE",
                                        "DE-ESS", "DOUBLE", "CHORUS", "DELAY", "VERB", "LIMIT" };
     for (int i = 0; i < (int)navButtons.size(); ++i)
@@ -249,6 +245,10 @@ AlvisseAudioProcessorEditor::AlvisseAudioProcessorEditor(AlvisseAudioProcessor& 
     driveBtnAttach = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(a, "DRIVE", driveOn);
     limitBtnAttach = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(a, "LIMIT", limitOn);
     bypassAttach   = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(a, "BYPASS", bypass);
+
+    setResizable(true, true);
+    setResizeLimits(1120, 630, 1920, 1080);
+    setSize(editorW, editorH); // Call resized() only after every child component exists.
 
     startTimerHz(30);
 }
